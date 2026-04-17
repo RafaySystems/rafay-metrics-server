@@ -1,6 +1,6 @@
 # Update the base image in Makefile when updating golang version. This has to
 # be pre-pulled in order to work on GCB.
-FROM golang:1.25.9 as build
+FROM --platform=$BUILDPLATFORM golang:1.25.9 as build
 
 WORKDIR /go/src/sigs.k8s.io/metrics-server
 COPY go.mod .
